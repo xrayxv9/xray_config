@@ -1,4 +1,4 @@
-local lazypath = vim.fn.stdpath("data") .. "lazy/lazy.nvim"
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 -- downloads lazyvim if it doesn't exists
 
@@ -13,28 +13,11 @@ if not vim.loop.fs_stat(lazypath) then
 	})
 end
 
-vim.lsp.config("lua_ls",{
-	settings = {
-		Lua = {
-			diagnostics = {
-				globals = { "vim", "system" }
-			},
-			workspace = {
-				library = {
-					[vim.fn.expand("~/.config/nvim/nvim-api")] = true,
-				},
-				checkThirdParty = false,
-			}
-		}
-	}
-})
-
-
 vim.opt.rtp:prepend(lazypath)
 
 require("xray.remap")
-require("xray.easy_keybind_change")
 -- require("xray.easy_remap").save_datas()
+require("xray.easy_keybind_change")
 require("xray.set")
 require("lazy").setup({
     { import = "plugins" },
@@ -87,46 +70,3 @@ vim.api.nvim_create_autocmd("CursorHold", {
     vim.diagnostic.open_float(nil, { focus = false })
   end
 })
-
-
-local norminette_state_file = vim.fn.stdpath("data") .. "/norminette_state.txt"
-
-local function read_norminette_state()
-  local f = io.open(norminette_state_file, "r")
-  if f then
-    local state = f:read("*l")
-    f:close()
-    return state == "1"
-  end
-  return true -- actif par défaut
-end
-
-local function write_norminette_state(state)
-  local f = io.open(norminette_state_file, "w")
-  if f then
-    f:write(state and "1" or "0")
-    f:close()
-  end
-end
-
-vim.g.norminette_active = read_norminette_state()
-
-if vim.g.norminette_active then
-	vim.cmd(":NorminetteEnable")
-else
-	vim.cmd(":NorminetteDisable")
-end
-
-vim.keymap.set("n", _G.keybinds.fourty_two.norminette_enable, function()
-  vim.g.norminette_active = not vim.g.norminette_active
-  write_norminette_state(vim.g.norminette_active)
-  if vim.g.norminette_active then
-		vim.cmd(":NorminetteEnable")
-		print("Norminette activée")
-  else
-		vim.cmd(":NorminetteDisable")
-    print("Norminette désactivée")
-  end
-end, { desc = "Toggle norminette42.nvim" })
-
-
