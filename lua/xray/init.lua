@@ -70,19 +70,14 @@ vim.api.nvim_create_autocmd("CursorHold", {
     vim.diagnostic.open_float(nil, { focus = false })
   end
 })
-
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
-  if vim.v.shell_error ~= 0 then
-    vim.api.nvim_echo({
-      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-      { out, "WarningMsg" },
-      { "\nPress any key to exit..." },
-    }, true, {})
-    vim.fn.getchar()
-    os.exit(1)
+vim.keymap.set({ "n", "i" }, "<C-LeftMouse>", function()
+  local mouse = vim.fn.getmousepos()
+  if mouse.winid ~= 0 then
+    vim.api.nvim_set_current_win(mouse.winid)
+    vim.api.nvim_win_set_cursor(mouse.winid, { mouse.line, math.max(0, mouse.column - 1) })
+    vim.lsp.buf.definition()
   end
-end
-vim.opt.rtp:prepend(lazypath)
+end, { silent = true, desc = "Go to definition on Ctrl+Click" })
+
+-- Optionnel : désactiver <C-LeftMouse> par défaut en mode insert si besoin
+vim.keymap.set("i", "<C-LeftMouse>", "<Cmd>normal! <C-o><CR>", { silent = true })
