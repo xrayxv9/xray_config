@@ -14,7 +14,8 @@ return {
         })
 
         -- Keymap pour ouvrir/fermer le terminal "bottom" avec <C-o>
-        vim.api.nvim_set_keymap("n", _G.keybinds.terminal.vs_terminal, "<cmd>lua require('toggleterm.terminal').Terminal:new({direction='horizontal'}):toggle()<CR>", { noremap = true, silent = true })
+        vim.keymap.set({"n", "t"}, _G.keybinds.terminal.vs_terminal, "<cmd>lua require('toggleterm.terminal').Terminal:new({direction='horizontal'}):toggle()<CR>", { noremap = true, silent = true })
+        vim.keymap.set("t", "<C-w>", [[<C-\><C-n><C-w>]], { noremap = true, silent = true })
 
 		vim.api.nvim_create_user_command("VsTerminal", function()
 		  require('toggleterm.terminal').Terminal:new({direction='horizontal'}):toggle()

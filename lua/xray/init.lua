@@ -15,9 +15,14 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+local env=os.getenv("HOME")
+local f=io.open(env .. "/.local/share/nvim/keybinds.json", "r")
+if (f == nil) then
+  require("xray.easy_remap").save_datas()
+else
+  require("xray.easy_keybind_change")
+end
 require("xray.remap")
--- require("xray.easy_remap").save_datas()
-require("xray.easy_keybind_change")
 require("xray.set")
 require("lazy").setup({
     { import = "plugins" },

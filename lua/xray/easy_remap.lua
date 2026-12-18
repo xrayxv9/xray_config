@@ -22,7 +22,7 @@ json_file.save_datas = function ()
 			buffer_file = {
 				move_right = '<C-Right>',
 				move_left = '<C-Left>',
-				close = '<C-w>',
+				close = '<C-q>',
 				hide_show = '<C-b>',
 			},
 			comment = {
